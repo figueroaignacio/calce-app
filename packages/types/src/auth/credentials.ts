@@ -1,4 +1,3 @@
-
 import { z } from 'zod';
 import { passwordSchema } from '../entities/user.js';
 

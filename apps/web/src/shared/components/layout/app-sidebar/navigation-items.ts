@@ -24,7 +24,7 @@ export interface NavigationItem {
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Catalogo', to: '/productos', icon: Package, roles: [], available: true },
   { label: 'Pedidos', to: '/pedidos', icon: ClipboardList, roles: [], available: false },
-  { label: 'Clientes', to: '/clientes', icon: Users, roles: [], available: false },
+  { label: 'Clientes', to: '/clientes', icon: Users, roles: [], available: true },
   { label: 'Stock', to: '/stock', icon: Boxes, roles: [], available: false },
   { label: 'Vehiculos', to: '/vehiculos', icon: Car, roles: [], available: false },
   {

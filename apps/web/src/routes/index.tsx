@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { LoginView } from '@/features/auth/views/login-view';
+import { CustomersListView } from '@/features/customers/views/customers-list-view';
 import { ProductsListView } from '@/features/products/views/products-list-view';
 import { AppShell } from '@/shared/components/layout/app-shell';
 import { ProtectedRoute } from './protected-route';
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <Navigate to="/productos" replace /> },
           { path: '/productos', element: <ProductsListView /> },
+          { path: '/clientes', element: <CustomersListView /> },
         ],
       },
     ],

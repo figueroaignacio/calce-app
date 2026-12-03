@@ -16,6 +16,7 @@ import {
 } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo } from 'react';
+import { TAX_CONDITION_LABELS } from '@/features/customers/types';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import {
@@ -30,11 +31,15 @@ import { cn } from '@/shared/lib/utils';
 
 const features = tableFeatures({ rowSortingFeature, rowPaginationFeature });
 type Features = typeof features;
-const SORTABLE = new Set<string>(CUSTOMER_SORT_FIELDS);
 
-export interface CustomersTableWidgetProps {
-  data: Customer[] | null | undefined;
-  search: string;
+const SORTABLE_FIELDS = new Set<string>(CUSTOMER_SORT_FIELDS);
+
+function isSortField(id: string): id is CustomerSortField {
+  return SORTABLE_FIELDS.has(id);
+}
+
+export interface CustomersTableUiDataProps {
+  customers: Customer[];
   page: number;
   pageSize: number;
   totalItems: number;
@@ -47,50 +52,9 @@ export interface CustomersTableWidgetProps {
   onPageChange: (page: number) => void;
   onEdit: (customer: Customer) => void;
   onToggleActive: (customer: Customer) => void;
-  onClearSearch: () => void;
 }
 
-/** Tres estados: undefined=carga, null=vacio, array=datos. */
-export function CustomersTableWidget(props: CustomersTableWidgetProps) {
-  if (props.data === undefined) return <CustomersTableUiSkeleton />;
-  if (props.data === null) {
-    return <CustomersTableUiEmpty search={props.search} onClearSearch={props.onClearSearch} />;
-  }
-  return <CustomersTableUiData {...props} customers={props.data} />;
-}
-
-function CustomersTableUiSkeleton() {
-  return (
-    <div role="status" className="rounded-xl border p-6 text-muted-foreground">
-      Cargando clientes...
-    </div>
-  );
-}
-
-function CustomersTableUiEmpty({
-  search,
-  onClearSearch,
-}: {
-  search: string;
-  onClearSearch: () => void;
-}) {
-  return (
-    <div className="rounded-xl border bg-card p-8 text-center space-y-2">
-      <p>
-        {search
-          ? `No hay clientes que coincidan con "${search}"`
-          : 'Todavia no hay clientes para mostrar'}
-      </p>
-      {search ? (
-        <Button type="button" variant="outline" onClick={onClearSearch}>
-          Limpiar busqueda
-        </Button>
-      ) : null}
-    </div>
-  );
-}
-
-function CustomersTableUiData({
+export function CustomersTableUiData({
   customers,
   page,
   pageSize,
@@ -104,7 +68,7 @@ function CustomersTableUiData({
   onToggleActive,
   onSortChange,
   onPageChange,
-}: Omit<CustomersTableWidgetProps, 'data'> & { customers: Customer[] }) {
+}: CustomersTableUiDataProps) {
   const columns = useMemo<ColumnDef<Features, Customer>[]>(
     () => [
       {
@@ -119,7 +83,7 @@ function CustomersTableUiData({
         accessorKey: 'taxCondition',
         header: 'Condicion IVA',
         enableSorting: false,
-        cell: ({ row }) => row.original.taxCondition.replaceAll('_', ' '),
+        cell: ({ row }) => TAX_CONDITION_LABELS[row.original.taxCondition],
       },
       {
         id: 'email',
@@ -176,12 +140,16 @@ function CustomersTableUiData({
 
   const handleSortingChange = (updater: Updater<SortingState>) => {
     const next = typeof updater === 'function' ? updater(sorting) : updater;
-    const first = next[0];
-    if (!first || !SORTABLE.has(first.id)) {
+    const [first] = next;
+
+    // Quitar el orden dejaria al backend eligiendo uno por default: se conserva
+    // el criterio y solo se invierte la direccion.
+    if (!first || !isSortField(first.id)) {
       onSortChange(sortBy, sortOrder === 'asc' ? 'desc' : 'asc');
-    } else {
-      onSortChange(first.id as CustomerSortField, first.desc ? 'desc' : 'asc');
+      return;
     }
+
+    onSortChange(first.id, first.desc ? 'desc' : 'asc');
   };
 
   const handlePaginationChange = (updater: Updater<PaginationState>) => {
@@ -213,7 +181,7 @@ function CustomersTableUiData({
               <TableRow key={group.id}>
                 {group.headers.map((header) => (
                   <TableHead key={header.id}>
-                    {header.column.getCanSort() && SORTABLE.has(header.column.id) ? (
+                    {header.column.getCanSort() ? (
                       <button
                         type="button"
                         className="inline-flex items-center gap-1 hover:text-foreground"

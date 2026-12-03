@@ -21,13 +21,13 @@
 
 ## Contrato HTTP
 
-| Método | Ruta | Autorización | Resultado |
-|---|---|---|---|
-| GET | `/api/customers` | Sesión válida | Lista paginada |
-| GET | `/api/customers/:id` | Sesión válida | Ficha del cliente |
-| POST | `/api/customers` | ADMIN | Crear cliente |
-| PATCH | `/api/customers/:id` | ADMIN | Actualizar/reactivar |
-| DELETE | `/api/customers/:id` | ADMIN | Desactivar (204) |
+| Método | Ruta                 | Autorización  | Resultado            |
+| ------ | -------------------- | ------------- | -------------------- |
+| GET    | `/api/customers`     | Sesión válida | Lista paginada       |
+| GET    | `/api/customers/:id` | Sesión válida | Ficha del cliente    |
+| POST   | `/api/customers`     | ADMIN         | Crear cliente        |
+| PATCH  | `/api/customers/:id` | ADMIN         | Actualizar/reactivar |
+| DELETE | `/api/customers/:id` | ADMIN         | Desactivar (204)     |
 
 El prefijo `/api` está definido en el bootstrap de NestJS. Los cuerpos de respuesta siguen el sobre global de `TransformResponseInterceptor`.
 

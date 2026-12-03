@@ -34,19 +34,31 @@ export const customerSchema = z
   .extend(auditFieldsSchema.shape);
 export type Customer = z.infer<typeof customerSchema>;
 
-/** Los campos opcionales se completan con null para preservar el contrato HTTP. */
-export const createCustomerSchema = z.object({
+const customerFieldsSchema = z.object({
   businessName: z.string().trim().min(1, 'La razon social es obligatoria').max(200),
   taxId: taxIdSchema,
   taxCondition: taxConditionSchema,
-  email: z.email().nullable().default(null),
-  phone: z.string().trim().max(40).nullable().default(null),
-  address: z.string().trim().max(200).nullable().default(null),
-  priceListId: idSchema.nullable().default(null),
+  email: z.email('Ingresa un correo valido').nullable(),
+  phone: z.string().trim().max(40).nullable(),
+  address: z.string().trim().max(200).nullable(),
+  priceListId: idSchema.nullable(),
+});
+
+/** Al crear, los datos de contacto omitidos se guardan como null. */
+export const createCustomerSchema = customerFieldsSchema.extend({
+  email: customerFieldsSchema.shape.email.default(null),
+  phone: customerFieldsSchema.shape.phone.default(null),
+  address: customerFieldsSchema.shape.address.default(null),
+  priceListId: customerFieldsSchema.shape.priceListId.default(null),
 });
 export type CreateCustomerInput = z.infer<typeof createCustomerSchema>;
 
-export const updateCustomerSchema = createCustomerSchema
+/**
+ * Se parte de los campos sin `default`: en Zod 4 un `default` dentro de
+ * `.partial()` igual se aplica, y un PATCH que solo reactiva al cliente le
+ * borraria el correo, el telefono y la direccion.
+ */
+export const updateCustomerSchema = customerFieldsSchema
   .partial()
   .extend({ isActive: z.boolean().optional() });
 export type UpdateCustomerInput = z.infer<typeof updateCustomerSchema>;

@@ -5,13 +5,13 @@
 
 ## Aportes de Santiago
 
-- Auth: PR #2 `https://github.com/figueroaignacio/calce-app/pull/2` (corrección de escalamiento de roles en el registro y cuatro pruebas); **estado actual: abierto, requiere revisión/merge**.
-- Clientes: paquete propuesto con API, frontend, tipos, pruebas y documentación. Pendiente ejecutar verificación y crear PR.
+- Auth: PR #2 `https://github.com/figueroaignacio/calce-app/pull/2` (corrección de escalamiento de roles en el registro y cuatro pruebas); **estado actual: fusionado**.
+- Clientes: PR #3 con API, frontend, tipos, pruebas y documentación; **estado actual: fusionado**.
 
 ## Acciones de Ignacio como integrador
 
-- [ ] Revisar y fusionar PR #2 de autenticación o solicitar correcciones.
-- [ ] Revisar e integrar la rama/PR de Clientes después de los tests y demo.
+- [x] Revisar y fusionar PR #2 de autenticación.
+- [x] Revisar e integrar la PR #3 de Clientes.
 - [ ] Resolver la política del `pnpm format:check` global, que previamente detectó ~191 archivos con diferencias de formato.
 - [ ] Conservar CI en verde (lint, TypeScript, tests y build).
 - [ ] Preparar Neon/variables de entorno sin credenciales publicadas y comprobar migraciones desde cero.
@@ -33,14 +33,14 @@
 
 ## Evidencias para marcar los 236 checks con criterio
 
-| Área | Evidencia válida | Situación pendiente |
-|---|---|---|
-| Repositorio | Código ordenado, historial y ramas fusionadas | Revisar PRs y CI |
-| Sistema | Build, demo y base de datos funcionando | Ejecutar recorrido E2E |
-| Despliegue | URL operativa accesible para el comité | Ignacio |
-| README | Enlaces verificables a deploy/PDF/video | Ignacio |
-| Informe PDF | Documento incorporado al repo, concordante con el código | Ambos |
-| Video | Enlace y participación sustancial de ambos | Ambos |
-| Defensa | Materias, plazos, cuestionario, simulacro | Individual |
+| Área        | Evidencia válida                                         | Situación pendiente    |
+| ----------- | -------------------------------------------------------- | ---------------------- |
+| Repositorio | Código ordenado, historial y ramas fusionadas            | Revisar PRs y CI       |
+| Sistema     | Build, demo y base de datos funcionando                  | Ejecutar recorrido E2E |
+| Despliegue  | URL operativa accesible para el comité                   | Ignacio                |
+| README      | Enlaces verificables a deploy/PDF/video                  | Ignacio                |
+| Informe PDF | Documento incorporado al repo, concordante con el código | Ambos                  |
+| Video       | Enlace y participación sustancial de ambos               | Ambos                  |
+| Defensa     | Materias, plazos, cuestionario, simulacro                | Individual             |
 
 **Regla central UTN:** el código, README, informe y video deben describir el mismo sistema real. Se documentan limitaciones y módulos futuros en vez de prometer capacidades que todavía no existen.

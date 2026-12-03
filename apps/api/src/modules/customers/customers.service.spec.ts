@@ -2,6 +2,7 @@ import {
   createCustomerSchema,
   isValidCuit,
   queryCustomersSchema,
+  updateCustomerSchema,
   type Customer,
   type CreateCustomerInput,
 } from '@calce/types';
@@ -110,6 +111,10 @@ describe('Contratos de Clientes', () => {
     expect(isValidCuit('20329642330')).toBe(true);
     expect(isValidCuit('20329642331')).toBe(false);
     expect(createCustomerSchema.safeParse({ ...dto, taxId: '20329642331' }).success).toBe(false);
+  });
+
+  it('no completa con null los campos que un PATCH omite', () => {
+    expect(updateCustomerSchema.parse({ isActive: true })).toEqual({ isActive: true });
   });
 
   it('interpreta el filtro isActive=false correctamente', () => {

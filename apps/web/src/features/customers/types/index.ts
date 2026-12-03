@@ -1,4 +1,4 @@
-import { type CustomerSortField, type SortOrder } from '@calce/types';
+import { type CustomerSortField, type SortOrder, type TaxCondition } from '@calce/types';
 
 export interface CustomersQuery {
   page: number;
@@ -15,4 +15,11 @@ export const DEFAULT_CUSTOMERS_QUERY: CustomersQuery = {
   search: '',
   sortBy: 'businessName',
   sortOrder: 'asc',
+};
+
+export const TAX_CONDITION_LABELS: Record<TaxCondition, string> = {
+  RESPONSABLE_INSCRIPTO: 'Responsable inscripto',
+  MONOTRIBUTO: 'Monotributo',
+  EXENTO: 'Exento',
+  CONSUMIDOR_FINAL: 'Consumidor final',
 };

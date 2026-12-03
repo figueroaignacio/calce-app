@@ -1,7 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  type CreateCustomerInput,
+  type Customer,
+  type PaginatedResponse,
+  type UpdateCustomerInput,
+} from '@calce/types';
+import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { customersService } from '@/features/customers/services/customers.service';
 import { type CustomersQuery } from '@/features/customers/types';
-import { type CreateCustomerInput, type UpdateCustomerInput } from '@calce/types';
 
 export const customersKeys = {
   all: ['customers'] as const,
@@ -9,7 +14,7 @@ export const customersKeys = {
   detail: (id: string) => [...customersKeys.all, 'detail', id] as const,
 };
 
-export function useCustomers(query: CustomersQuery) {
+export function useCustomers(query: CustomersQuery): UseQueryResult<PaginatedResponse<Customer>> {
   return useQuery({
     queryKey: customersKeys.list(query),
     queryFn: () => customersService.list(query),
